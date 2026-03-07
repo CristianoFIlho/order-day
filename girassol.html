@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Dia da Mulher, Rebeca 🌻</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FDF6EC;
+      --rose: #C8504A;
+      --rose-light: #F2A49F;
+      --warm: #E8734A;
+      --green: #4A7C59;
+      --gold: #C49A3C;
+      --sunflower: #F5C518;
+      --sunflower-dark: #D4A017;
+      --dark: #2D1F14;
+      --mid: #6B4C35;
+      --paper: #FAF0E0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--sunflower-dark) 0%, var(--sunflower) 60%, #f9d84a 100%);
+      padding: 60px 20px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      right: -40px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.25);
+      color: var(--dark);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 6vw, 3.2rem);
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: rgba(45, 31, 20, 0.75);
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    .sunflower-divider {
+      font-size: 1.8rem;
+      margin: 10px 0;
+    }
+
+    /* Back nav */
+    .back-nav {
+      background: var(--paper);
+      border-bottom: 1px solid #e8d8c4;
+      padding: 14px 20px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--mid);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1.5px solid #e0cdb8;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* Message card */
+    .message-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 48px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+      border: 1px solid #f0e4d4;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-header {
+      padding: 28px 32px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid #f5ebe0;
+      background: linear-gradient(135deg, #fffbe8 0%, #fff9f0 100%);
+    }
+
+    .card-emoji {
+      font-size: 2.8rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .card-title-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: var(--sunflower-dark);
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--mid);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    /* Message body */
+    .message-body {
+      padding: 32px;
+    }
+
+    .message-text {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #3d2c1e;
+      white-space: pre-line;
+    }
+
+    .message-text p {
+      margin-bottom: 20px;
+    }
+
+    .message-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Videos section */
+    .videos-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 48px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+      border: 1px solid #f0e4d4;
+      animation: fadeUp 0.5s ease 0.15s both;
+    }
+
+    .videos-header {
+      padding: 24px 32px 18px;
+      border-bottom: 1px solid #f5ebe0;
+      background: linear-gradient(135deg, #fffbe8 0%, #fff9f0 100%);
+    }
+
+    .videos-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--sunflower-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 28px 32px;
+    }
+
+    .video-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--mid);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 177.78%; /* 9:16 aspect ratio for Shorts */
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .video-frame-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--mid);
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+      .card-header,
+      .message-body,
+      .videos-header {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .videos-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .video-frame-wrap {
+        padding-top: 177.78%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div class="hero-tag">8 de março — Dia Internacional da Mulher</div>
+    <h1>Feliz Dia da Mulher 🌻</h1>
+    <div class="sunflower-divider">— para Rebeca —</div>
+    <p>Com todo o amor do mundo 💛</p>
+  </div>
+
+  <nav class="back-nav">
+    <a href="index.html" class="back-btn">← Voltar ao Cardápio</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- MESSAGE CARD -->
+    <div class="message-card">
+      <div class="card-header">
+        <div class="card-emoji">🌻</div>
+        <div class="card-title-block">
+          <h2>Para o meu girassol</h2>
+          <div class="card-subtitle">Uma mensagem especial do coração</div>
+        </div>
+      </div>
+
+      <div class="message-body">
+        <div class="message-text">
+          <p>Feliz Dia Internacional da Mulher, meu girassol! 🌻</p>
+
+          <p>Você é dessas pessoas que encanta não só pela presença, mas pela força silenciosa que carrega no dia a dia. Acordar cedo, encarar a faculdade de Direito — que por si só já exige tanto — e ainda dar o seu melhor no estágio... isso não é pouca coisa, Rebeca. Isso é dedicação de verdade.</p>
+
+          <p>Eu te admiro tanto por isso. Pela forma como você não desiste quando o caminho fica difícil, pela garra que você tem em ir atrás dos seus objetivos mesmo quando parece que não vai dar. Você não apenas enfrenta os desafios — você cresce com eles.</p>
+
+          <p>Como o girassol, você sempre busca a luz, mesmo nos dias nublados. E ilumina tudo ao redor sem nem perceber.</p>
+
+          <p>Hoje é o seu dia — de você e de todas as mulheres incríveis que movem o mundo com amor e determinação. Mas saiba que eu fico feliz em poder admirar de pertinho a mulher linda que você é, todos os dias.</p>
+
+          <p>Te amo muito. 💛</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEOS CARD -->
+    <div class="videos-card">
+      <div class="videos-header">
+        <h2>🎬 Para você ouvir e sorrir</h2>
+      </div>
+      <div class="videos-grid">
+        <div class="video-wrapper">
+          <div class="video-label">🌸 Vídeo 1</div>
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/cbyv8jeIXFY"
+              title="Vídeo especial 1"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        <div class="video-wrapper">
+          <div class="video-label">🌸 Vídeo 2</div>
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/l5m8iZR4pK0"
+              title="Vídeo especial 2"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Feito com ❤️ para a mulher mais incrível da minha vida • 8 de março 🌻
+  </footer>
+
+</body>
+
+</html>
