@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio do Amor ❤️</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FDF6EC;
+      --rose: #C8504A;
+      --rose-light: #F2A49F;
+      --warm: #E8734A;
+      --green: #4A7C59;
+      --gold: #C49A3C;
+      --dark: #2D1F14;
+      --mid: #6B4C35;
+      --paper: #FAF0E0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--rose);
+      padding: 60px 20px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      right: -40px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1rem;
+      font-weight: 300;
+    }
+
+    .heart-divider {
+      font-size: 1.5rem;
+      margin: 8px 0;
+    }
+
+    /* Nav */
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 24px 20px;
+      background: var(--paper);
+      border-bottom: 1px solid #e8d8c4;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      background: #fff;
+      color: var(--mid);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1.5px solid #e0cdb8;
+      transition: all 0.2s;
+    }
+
+    .nav-pills a:hover {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* Recipe card */
+    .recipe-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 48px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+      border: 1px solid #f0e4d4;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-header {
+      padding: 28px 32px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid #f5ebe0;
+    }
+
+    .card-emoji {
+      font-size: 2.8rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .card-title-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .meta-badge {
+      font-size: 0.75rem;
+      color: var(--mid);
+      background: var(--cream);
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    .section {
+      padding: 24px 32px;
+    }
+
+    .section+.section {
+      border-top: 1px solid #f5ebe0;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span {
+      font-size: 1.1rem;
+    }
+
+    /* Ingredients */
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px;
+    }
+
+    .ingredient-item {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 3px solid var(--rose-light);
+    }
+
+    .ingredient-item::before {
+      content: '•';
+      color: var(--rose);
+      font-size: 1.2rem;
+    }
+
+    /* Steps */
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      background: var(--rose);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #4a3728;
+    }
+
+    .step-tip {
+      margin-top: 6px;
+      background: #fffbe8;
+      border-left: 3px solid var(--gold);
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.8rem;
+      color: #7a5c1e;
+      font-style: italic;
+    }
+
+    /* Links */
+    .links-section {
+      padding: 20px 32px;
+      background: #fdf8f4;
+      border-top: 1px solid #f0e4d4;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .links-title {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mid);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .link-btn.yt {
+      background: #ff0000;
+      color: #fff;
+    }
+
+    .link-btn.yt:hover {
+      background: #cc0000;
+      transform: translateY(-1px);
+    }
+
+    .link-btn.site {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .link-btn.site:hover {
+      background: #3a6348;
+      transform: translateY(-1px);
+    }
+
+    .link-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--mid);
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+
+      .card-header,
+      .section,
+      .links-section {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .ingredients-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div class="hero-tag">Cardápio especial</div>
+    <h1>Receitas com Amor ❤️</h1>
+    <div class="heart-divider">— 8 de março —</div>
+    <p>Panqueca • Arroz Temperado • Purê de Batata • Suco de Maracujá • Torta de Limão</p>
+  </div>
+
+  <nav class="nav-pills">
+    <a href="#panqueca">🥞 Panqueca</a>
+    <a href="#arroz">🍚 Arroz Temperado</a>
+    <a href="#pure">🥔 Purê de Batata</a>
+    <a href="#suco">🍹 Suco de Maracujá</a>
+    <a href="#torta">🍋 Torta de Limão</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- PANQUECA -->
+    <div id="panqueca" class="recipe-card" style="animation-delay:0s">
+      <div class="card-header">
+        <div class="card-emoji">🥞</div>
+        <div class="card-title-block">
+          <h2>Panqueca Tradicional</h2>
+          <div class="card-meta">
+            <span class="meta-badge">⏱ 20 min</span>
+            <span class="meta-badge">🍽 4 porções</span>
+            <span class="meta-badge">⭐ Fácil</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span>🛒</span> Ingredientes</div>
+        <div class="ingredients-grid">
+          <div class="ingredient-item">2 xícaras de farinha de trigo</div>
+          <div class="ingredient-item">2 ovos</div>
+          <div class="ingredient-item">2 xícaras de leite</div>
+          <div class="ingredient-item">1 colher (sopa) de manteiga</div>
+          <div class="ingredient-item">1 pitada de sal</div>
+          <div class="ingredient-item">1 colher (chá) de açúcar</div>
+          <div class="ingredient-item">Óleo para untar</div>
+          <div class="ingredient-item">Recheio a gosto (frango, queijo, presunto...)</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span>👨‍🍳</span> Modo de Preparo</div>
+        <ol class="steps-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">No liquidificador, bata os ovos, o leite, a manteiga derretida, o sal e o açúcar por
+              cerca de 1 minuto até ficar homogêneo.
+              <div class="step-tip">💡 Dica: use leite em temperatura ambiente para a massa não empelotar.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">Adicione a farinha de trigo aos poucos e continue batendo até a massa ficar lisa e
+              sem grumos. Deixe a massa descansar por 10 minutos.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">Aqueça uma frigideira antiaderente em fogo médio e passe um fio de óleo ou manteiga
+              com papel toalha.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-text">Despeje uma concha da massa e espalhe rapidamente girando a frigideira. Cozinhe por
+              1–2 minutos até aparecerem bolhas e as bordas soltarem.
+              <div class="step-tip">💡 A primeira panqueca geralmente não fica boa — é o "teste da frigideira"! Use para
+                ajustar o fogo.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-text">Vire com espátula e cozinhe por mais 1 minuto. Recheie com o que preferir, enrole e
+              sirva imediatamente.</div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="links-section">
+        <div class="links-title">🎬 Referências e Tutoriais</div>
+        <div class="link-row">
+          <a class="link-btn yt" href="https://www.youtube.com/results?search_query=panqueca+caseira+receita+facil"
+            target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.8 15.5V8.5l6.4 3.5-6.4 3.5z" />
+            </svg>
+            YouTube: Panqueca Caseira
+          </a>
+          <a class="link-btn site" href="https://www.tudogostoso.com.br/receita/129-panqueca.html" target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+            </svg>
+            TudoGostoso - Receita
+          </a>
+          <a class="link-btn site" href="https://www.panelinha.com.br/receita/Panqueca" target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+            </svg>
+            Panelinha - Rita Lobo
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARROZ TEMPERADO -->
+    <div id="arroz" class="recipe-card" style="animation-delay:0.1s">
+      <div class="card-header">
+        <div class="card-emoji">🍚</div>
+        <div class="card-title-block">
+          <h2>Arroz Temperado</h2>
+          <div class="card-meta">
+            <span class="meta-badge">⏱ 30 min</span>
+            <span class="meta-badge">🍽 4 porções</span>
+            <span class="meta-badge">⭐ Fácil</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span>🛒</span> Ingredientes</div>
+        <div class="ingredients-grid">
+          <div class="ingredient-item">2 xícaras de arroz agulhinha</div>
+          <div class="ingredient-item">3 xícaras de água quente</div>
+          <div class="ingredient-item">3 dentes de alho picados</div>
+          <div class="ingredient-item">1/2 cebola picada</div>
+          <div class="ingredient-item">2 colheres (sopa) de óleo</div>
+          <div class="ingredient-item">1 colher (chá) de sal</div>
+          <div class="ingredient-item">1 folha de louro</div>
+          <div class="ingredient-item">Cheiro-verde a gosto</div>
+          <div class="ingredient-item">1 colher (café) de cúrcuma (opcional)</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span>👨‍🍳</span> Modo de Preparo</div>
+        <ol class="steps-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">Lave o arroz em água corrente até a água sair limpa. Escorra bem e reserve.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">Em uma panela, aqueça o óleo em fogo médio. Refogue o alho até dourar levemente
+              (cerca de 1 minuto), depois adicione a cebola e a folha de louro. Cozinhe até a cebola ficar transparente.
+              <div class="step-tip">💡 Cuidado para não deixar o alho queimar — amarga a receita!</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">Adicione o arroz escorrido e mexa bem para refogar por 2–3 minutos até os grãos
+              ficarem perolados e translúcidos nas bordas.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-text">Despeje a água quente com cuidado (cuidado com o vapor!), acrescente o sal e a
+              cúrcuma se quiser dar cor amarelada. Mexa uma vez e tampe a panela.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-text">Cozinhe em fogo alto até ferver, depois reduza para o mínimo e deixe por 12–15
+              minutos com a tampa fechada. Desligue e deixe descansar 5 minutos.
+              <div class="step-tip">💡 Não levante a tampa durante o cozimento! O vapor é o segredo do arroz soltinho.
+              </div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">6</div>
+            <div class="step-text">Abra, retire a folha de louro, solte com um garfo e finalize com cheiro-verde picado.
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="links-section">
+        <div class="links-title">🎬 Referências e Tutoriais</div>
+        <div class="link-row">
+          <a class="link-btn yt" href="https://www.youtube.com/results?search_query=arroz+temperado+soltinho+perfeito"
+            target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.8 15.5V8.5l6.4 3.5-6.4 3.5z" />
+            </svg>
+            YouTube: Arroz Temperado
+          </a>
+          <a class="link-btn site" href="https://www.receitasnestle.com.br/receitas/arroz-temperado" target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+            </svg>
+            Receitas Nestlé
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PURÊ DE BATATA -->
+    <div id="pure" class="recipe-card" style="animation-delay:0.2s">
+      <div class="card-header">
+        <div class="card-emoji">🥔</div>
+        <div class="card-title-block">
+          <h2>Purê de Batata Cremoso</h2>
+          <div class="card-meta">
+            <span class="meta-badge">⏱ 30 min</span>
+            <span class="meta-badge">🍽 4 porções</span>
+            <span class="meta-badge">⭐ Fácil</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span>🛒</span> Ingredientes</div>
+        <div class="ingredients-grid">
+          <div class="ingredient-item">1 kg de batatas</div>
+          <div class="ingredient-item">3 colheres (sopa) de manteiga</div>
+          <div class="ingredient-item">1/2 xícara de leite morno</div>
+          <div class="ingredient-item">Sal a gosto</div>
+          <div class="ingredient-item">Pimenta-do-reino a gosto</div>
+          <div class="ingredient-item">Noz-moscada a gosto (opcional)</div>
+          <div class="ingredient-item">Queijo ralado para finalizar (opcional)</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span>👨‍🍳</span> Modo de Preparo</div>
+        <ol class="steps-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">Descasque as batatas e corte em cubos médios. Coloque em uma panela, cubra com água e
+              adicione uma pitada de sal.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">Cozinhe em fogo médio por 20–25 minutos, até a batata estar bem macia (espete com
+              garfo — deve entrar sem resistência). Escorra toda a água.
+              <div class="step-tip">💡 Seque bem as batatas! Água em excesso deixa o purê aguado.</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">Ainda quente, amasse as batatas com espremedor ou garfo até não ter nenhum caroço.
+              Nunca use liquidificador ou processador — deixa o purê borrachudo!</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-text">Adicione a manteiga e misture bem. Acrescente o leite morno aos poucos, mexendo até
+              atingir a consistência cremosa desejada.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-text">Tempere com sal, pimenta e noz-moscada. Misture e prove. Sirva imediatamente decorado
+              com um fio de manteiga.
+              <div class="step-tip">💡 Para versão mais rica, substitua o leite por creme de leite!</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="links-section">
+        <div class="links-title">🎬 Referências e Tutoriais</div>
+        <div class="link-row">
+          <a class="link-btn yt" href="https://www.youtube.com/results?search_query=pure+de+batata+cremoso+perfeito"
+            target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.8 15.5V8.5l6.4 3.5-6.4 3.5z" />
+            </svg>
+            YouTube: Purê Cremoso
+          </a>
+          <a class="link-btn site" href="https://www.tudogostoso.com.br/receita/1031-pure-de-batatas.html"
+            target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+            </svg>
+            TudoGostoso - Purê
+          </a>
+          <a class="link-btn site" href="https://www.panelinha.com.br/receita/Pure-de-Batata" target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+            </svg>
+            Panelinha
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCO DE MARACUJÁ -->
+    <div id="suco" class="recipe-card" style="animation-delay:0.3s">
+      <div class="card-header">
+        <div class="card-emoji">🍹</div>
+        <div class="card-title-block">
+          <h2>Suco de Maracujá</h2>
+          <div class="card-meta">
+            <span class="meta-badge">⏱ 5 min</span>
+            <span class="meta-badge">🥤 4 copos</span>
+            <span class="meta-badge">⭐ Muito Fácil</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span>🛒</span> Ingredientes</div>
+        <div class="ingredients-grid">
+          <div class="ingredient-item">4 maracujás maduros</div>
+          <div class="ingredient-item">1 litro de água gelada</div>
+          <div class="ingredient-item">4–6 colheres (sopa) de açúcar</div>
+          <div class="ingredient-item">Gelo a gosto</div>
+          <div class="ingredient-item">Hortelã para decorar (opcional)</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span>👨‍🍳</span> Modo de Preparo</div>
+        <ol class="steps-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">Corte os maracujás ao meio e retire toda a polpa com a ajuda de uma colher. Coloque
+              no liquidificador.
+              <div class="step-tip">💡 Maracujás bons são pesados, com casca um pouco enrugada — isso indica que estão
+                maduros e suculentos!</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">Adicione 500ml de água e bata por apenas 5–10 segundos em velocidade baixa. Não bata
+              demais para não amargar as sementes.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">Passe por uma peneira fina, pressionando bem a polpa para extrair todo o suco.
+              Descarte os bagaços e sementes.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-text">Retorne o suco ao liquidificador, adicione o restante da água, o açúcar e o gelo.
+              Bata rapidamente e prove o açúcar.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-text">Sirva gelado em copos altos, decorado com rodelas de maracujá ou folhas de hortelã.
+              <div class="step-tip">💡 Para uma versão mais cremosa, substitua metade da água por leite condensado —
+                vira vitamina de maracujá!</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="links-section">
+        <div class="links-title">🎬 Referências e Tutoriais</div>
+        <div class="link-row">
+          <a class="link-btn yt" href="https://www.youtube.com/results?search_query=suco+de+maracuja+gelado+receita"
+            target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.8 15.5V8.5l6.4 3.5-6.4 3.5z" />
+            </svg>
+            YouTube: Suco de Maracujá
+          </a>
+          <a class="link-btn site" href="https://www.tudogostoso.com.br/receita/15699-suco-de-maracuja.html"
+            target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+            </svg>
+            TudoGostoso
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TORTA DE LIMÃO -->
+    <div id="torta" class="recipe-card" style="animation-delay:0.4s">
+      <div class="card-header">
+        <div class="card-emoji">🍋</div>
+        <div class="card-title-block">
+          <h2>Torta de Limão</h2>
+          <div class="card-meta">
+            <span class="meta-badge">⏱ 40 min + geladeira</span>
+            <span class="meta-badge">🍽 8 fatias</span>
+            <span class="meta-badge">⭐ Médio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span>🛒</span> Ingredientes</div>
+        <div style="margin-bottom: 12px; font-weight: 600; color: var(--mid); font-size:0.85rem;">📋 Massa (base):</div>
+        <div class="ingredients-grid" style="margin-bottom:16px">
+          <div class="ingredient-item">200g de biscoito maisena</div>
+          <div class="ingredient-item">100g de manteiga sem sal derretida</div>
+          <div class="ingredient-item">2 colheres (sopa) de açúcar</div>
+        </div>
+        <div style="margin-bottom: 12px; font-weight: 600; color: var(--mid); font-size:0.85rem;">📋 Recheio:</div>
+        <div class="ingredients-grid" style="margin-bottom:16px">
+          <div class="ingredient-item">2 latas de leite condensado</div>
+          <div class="ingredient-item">1/2 xícara de suco de limão (± 3 limões)</div>
+          <div class="ingredient-item">1 caixinha de creme de leite (200g)</div>
+          <div class="ingredient-item">Raspas de 1 limão</div>
+        </div>
+        <div style="margin-bottom: 12px; font-weight: 600; color: var(--mid); font-size:0.85rem;">📋 Cobertura
+          (chantilly):</div>
+        <div class="ingredients-grid">
+          <div class="ingredient-item">200ml de creme de leite fresco</div>
+          <div class="ingredient-item">3 colheres (sopa) de açúcar</div>
+          <div class="ingredient-item">Raspas de limão para decorar</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span>👨‍🍳</span> Modo de Preparo</div>
+        <ol class="steps-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text"><strong>Massa:</strong> Triture o biscoito no liquidificador ou processador até virar
+              farinha fina. Misture com a manteiga derretida e o açúcar até formar uma farofa úmida que gruda ao
+              apertar.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">Despeje a mistura em uma forma de fundo removível (22–24cm) e pressione com os dedos
+              ou o fundo de um copo, formando uma camada uniforme no fundo e nas laterais.
+              <div class="step-tip">💡 Leve ao forno a 180°C por 10 minutos para firmar. Deixe esfriar antes de rechear.
+              </div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text"><strong>Recheio:</strong> No liquidificador, bata o leite condensado, o suco de limão
+              e o creme de leite por 2 minutos. Adicione as raspas de limão e misture com colher.
+              <div class="step-tip">💡 O suco de limão "cozinha" o leite condensado quimicamente (reação ácida) — o
+                recheio vai engrossar naturalmente!</div>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-text">Despeje o recheio sobre a massa fria e leve à geladeira por no mínimo 4 horas (ou de
+              um dia para o outro).</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-text"><strong>Chantilly:</strong> Com batedeira, bata o creme de leite fresco bem gelado
+              com o açúcar em velocidade alta até formar picos firmes. Espalhe sobre a torta gelada.</div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">6</div>
+            <div class="step-text">Decore com raspas de limão, fatias finas de limão ou biscoito triturado por cima.
+              Sirva bem gelada!
+              <div class="step-tip">💡 Para fatiar limpo, molhe a faca em água quente antes de cada corte.</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="links-section">
+        <div class="links-title">🎬 Referências e Tutoriais</div>
+        <div class="link-row">
+          <a class="link-btn yt"
+            href="https://www.youtube.com/results?search_query=torta+de+limao+sem+forno+receita+facil" target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.8 15.5V8.5l6.4 3.5-6.4 3.5z" />
+            </svg>
+            YouTube: Torta de Limão
+          </a>
+          <a class="link-btn yt"
+            href="https://www.youtube.com/results?search_query=torta+de+limao+com+chantilly+Tastemade" target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.8 15.5V8.5l6.4 3.5-6.4 3.5z" />
+            </svg>
+            YouTube: Tastemade Brasil
+          </a>
+          <a class="link-btn site" href="https://www.tudogostoso.com.br/receita/4028-torta-de-limao.html"
+            target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+            </svg>
+            TudoGostoso - Torta
+          </a>
+          <a class="link-btn site" href="https://www.receitasnestle.com.br/receitas/torta-de-limao" target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+            </svg>
+            Receitas Nestlé
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Feito com ❤️ para o amor da vida • Bom apetite! 🍽
+  </footer>
+
+</body>
+
+</html>
