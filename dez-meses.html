@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 meses com o meu girassol 🌻</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FDF6EC;
+      --rose: #C8504A;
+      --sunflower: #F5C518;
+      --sunflower-dark: #D4A017;
+      --dark: #2D1F14;
+      --mid: #6B4C35;
+      --paper: #FAF0E0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--sunflower-dark) 0%, var(--sunflower) 60%, #f9d84a 100%);
+      padding: 60px 20px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      right: -40px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.25);
+      color: var(--dark);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 6vw, 3.2rem);
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: rgba(45, 31, 20, 0.75);
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    .sunflower-divider {
+      font-size: 1.8rem;
+      margin: 10px 0;
+    }
+
+    /* Back nav */
+    .back-nav {
+      background: var(--paper);
+      border-bottom: 1px solid #e8d8c4;
+      padding: 14px 20px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--mid);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1.5px solid #e0cdb8;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* Cards */
+    .message-card,
+    .photos-card,
+    .videos-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 48px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+      border: 1px solid #f0e4d4;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .photos-card,
+    .videos-card {
+      animation-delay: 0.15s;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-header {
+      padding: 28px 32px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid #f5ebe0;
+      background: linear-gradient(135deg, #fffbe8 0%, #fff9f0 100%);
+    }
+
+    .card-emoji {
+      font-size: 2.8rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .card-title-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: var(--sunflower-dark);
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--mid);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    /* Message body */
+    .message-body {
+      padding: 32px;
+    }
+
+    .message-text p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #3d2c1e;
+      margin-bottom: 20px;
+    }
+
+    .message-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .message-text .highlight {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--dark);
+      font-weight: 700;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      padding: 20px 24px;
+      background: #fffbe8;
+      border-left: 4px solid var(--sunflower);
+      border-radius: 0 12px 12px 0;
+    }
+
+    /* Photos and videos sections */
+    .photos-header,
+    .videos-header {
+      padding: 24px 32px 18px;
+      border-bottom: 1px solid #f5ebe0;
+      background: linear-gradient(135deg, #fffbe8 0%, #fff9f0 100%);
+    }
+
+    .photos-header h2,
+    .videos-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--sunflower-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .photos-grid,
+    .videos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 28px 32px;
+    }
+
+    .photos-grid img,
+    .video-wrapper video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .photos-grid figcaption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-style: italic;
+      text-align: center;
+      color: var(--mid);
+    }
+
+    .video-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--mid);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .video-wrapper video {
+      aspect-ratio: 9 / 16;
+      background: var(--dark);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--mid);
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+      .card-header,
+      .message-body,
+      .photos-header,
+      .videos-header {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .photos-grid,
+      .videos-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .message-text .highlight {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div class="hero-tag">8 de janeiro — 10 meses de nós dois</div>
+    <h1>Dez meses com o meu girassol 🌻</h1>
+    <div class="sunflower-divider">— para Rebeca —</div>
+    <p>Com todo o amor que cresce a cada manhã 💛</p>
+  </div>
+
+  <nav class="back-nav">
+    <a href="index.html" class="back-btn">← Voltar ao Cardápio</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- MESSAGE CARD -->
+    <div class="message-card">
+      <div class="card-header">
+        <div class="card-emoji">🌻</div>
+        <div class="card-title-block">
+          <h2>Bom dia, meu girassol</h2>
+          <div class="card-subtitle">Dez meses de manhãs mais bonitas</div>
+        </div>
+      </div>
+
+      <div class="message-body">
+        <div class="message-text">
+          <p class="highlight">O girassol procura o sol todas as manhãs. Eu só preciso procurar você: é o seu sorriso que faz o meu dia amanhecer. 🌻</p>
+
+          <p>Hoje faz dez meses que você disse sim. Desde aquele 8 de março, as minhas manhãs ficaram mais ricas: têm mais cor, mais calor e um motivo bonito para começar.</p>
+
+          <p>Penso no nosso amor como um filho. Nasceu pequeno, cheio de vontade de viver, e foi crescendo nos nossos braços. Aprendeu a andar, tropeçou, levantou e amadureceu. Cresce um pouco a cada dia, porque nós dois cuidamos dele.</p>
+
+          <p>E eu cresço junto. Ao seu lado aprendo todos os dias, a cada momento: a ouvir melhor, a ter paciência, a comemorar as coisas simples.</p>
+
+          <p>O presente que está com você hoje traz um girassol que não murcha e outro para levar pertinho do coração. Quando olhar para eles, lembre que é assim que eu vejo você: luz, em qualquer estação.</p>
+
+          <p>Obrigado por esses dez meses. Que venham todos os outros.</p>
+
+          <p>Te amo. 💛</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTOS CARD -->
+    <div class="photos-card">
+      <div class="photos-header">
+        <h2>📸 Nossos momentos</h2>
+      </div>
+      <div class="photos-grid">
+        <figure>
+          <img src="assets/dez-meses/tamar-sorriso.jpg" alt="Nós dois sorrindo ao lado dos tanques do Projeto Tamar" width="1000" height="1000" loading="lazy">
+          <figcaption>Sol, sorriso e você de flor no cabelo</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/dez-meses/tamar-beijo.jpg" alt="Um beijo no rosto ao lado dos tanques do Projeto Tamar" width="1000" height="1000" loading="lazy">
+          <figcaption>O beijo que ilumina qualquer dia</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/dez-meses/tamar-placa.jpg" alt="Nós dois em frente à placa do Projeto Tamar, em Praia do Forte" width="1000" height="1000" loading="lazy">
+          <figcaption>Praia do Forte: a atração principal era você</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/dez-meses/piscina.jpg" alt="Nós dois sorrindo ao sol na área da piscina" width="1000" height="1000" loading="lazy">
+          <figcaption>Dia de sol e piscina com você</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/dez-meses/calcadao.jpg" alt="Nós dois à noite no calçadão, com uma sobremesa" width="1000" height="1000" loading="lazy">
+          <figcaption>Um doce para dois no calçadão</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/dez-meses/festa-sorriso.jpg" alt="Nós dois sorrindo em uma festa" width="1000" height="1000" loading="lazy">
+          <figcaption>Meu sorriso favorito, bem do meu lado</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/dez-meses/festa-brinde.jpg" alt="Nós dois com as taças na mão em uma festa" width="1000" height="1000" loading="lazy">
+          <figcaption>Um brinde a nós dois</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/dez-meses/abraco.jpg" alt="Nós dois abraçados, trocando um beijo à noite" width="1000" height="1000" loading="lazy">
+          <figcaption>No seu abraço, o resto some</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- VIDEOS CARD -->
+    <div class="videos-card">
+      <div class="videos-header">
+        <h2>🎬 Para você ver e sorrir</h2>
+      </div>
+      <div class="videos-grid">
+        <div class="video-wrapper">
+          <div class="video-label">🌻 Nós em imagens</div>
+          <video src="assets/dez-meses/nos-em-imagens.mp4" poster="assets/dez-meses/nos-em-imagens-capa.jpg" title="Nós em imagens" width="720" height="1280" controls playsinline preload="none"></video>
+        </div>
+        <div class="video-wrapper">
+          <div class="video-label">🎤 Cantando para você</div>
+          <video src="assets/dez-meses/cantando.mp4" poster="assets/dez-meses/cantando-capa.jpg" title="Cantando para você" width="720" height="1280" controls playsinline preload="none"></video>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Feito com ❤️ para o girassol das minhas manhãs • 8 de janeiro 🌻
+  </footer>
+
+</body>
+
+</html>

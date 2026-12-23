@@ -13,6 +13,7 @@ Um site pessoal e romântico feito com carinho: um "cardápio" de receitas favor
 | **Receitas com Amor ❤️** | `index.html` | Cardápio com 5 receitas: panqueca, arroz temperado, purê de batata, suco de maracujá e torta de limão. Cada uma traz ingredientes, modo de preparo e links úteis (YouTube e sites de receitas). |
 | **Que seu dia seja único! 🌻** | `girassol.html` | Página especial com uma mensagem de carinho e vídeos incorporados do YouTube. |
 | **Pedido! 💍** | `pedido.html` | Página do pedido, com mensagem e a "nossa música" incorporada do YouTube. |
+| **10 meses 🌻** | `dez-meses.html` | Página dos 10 meses de namoro (8 de janeiro), com mensagem, fotos e vídeos do casal. |
 
 A navegação é feita por uma barra fixa no topo, com âncoras para cada receita e botões para as páginas especiais.
 
@@ -21,6 +22,7 @@ A navegação é feita por uma barra fixa no topo, com âncoras para cada receit
 - **HTML5** e **CSS3** puros (variáveis CSS, Grid, Flexbox, animações)
 - **Google Fonts**: Playfair Display e DM Sans
 - **YouTube embeds** (`iframe`) nas páginas especiais
+- **Fotos e vídeos locais** (`assets/`) na página dos 10 meses
 - Design responsivo (mobile-first), sem JavaScript e sem dependências
 - Deploy na **[Vercel](https://vercel.com)**
 
@@ -31,6 +33,9 @@ order-day/
 ├── index.html      # Cardápio de receitas (página inicial)
 ├── girassol.html   # Página de mensagem especial
 ├── pedido.html     # Página do pedido
+├── dez-meses.html  # Página dos 10 meses de namoro
+├── assets/
+│   └── dez-meses/  # Fotos e vídeos da página
 └── .gitignore
 ```
 
